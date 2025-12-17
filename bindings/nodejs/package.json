@@ -1,0 +1,66 @@
+{
+  "name": "rpi-rgb-led-matrix",
+  "version": "1.0.0",
+  "description": "High-performance Node.js bindings for rpi-rgb-led-matrix C++ library",
+  "main": "lib/index.js",
+  "types": "lib/index.d.ts",
+  "keywords": [
+    "raspberry-pi",
+    "led",
+    "matrix",
+    "rgb",
+    "gpio",
+    "display",
+    "native",
+    "addon"
+  ],
+  "author": "RGB Matrix Contributors",
+  "license": "GPL-2.0",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/hzeller/rpi-rgb-led-matrix.git"
+  },
+  "engines": {
+    "node": ">=14.0.0"
+  },
+  "dependencies": {
+    "node-addon-api": "^7.1.0"
+  },
+  "devDependencies": {
+    "node-gyp": "^10.0.1",
+    "prebuild": "^12.1.0",
+    "prebuild-install": "^7.1.1",
+    "@types/node": "^20.0.0",
+    "typescript": "^5.0.0",
+    "jest": "^29.0.0",
+    "argparse": "^2.0.1"
+  },
+  "scripts": {
+    "install": "prebuild-install || node-gyp rebuild",
+    "build": "node-gyp rebuild",
+    "build:debug": "node-gyp rebuild --debug",
+    "clean": "node-gyp clean",
+    "prebuild": "prebuild --all --strip",
+    "prebuild:upload": "prebuild --upload-all",
+    "test": "jest",
+    "test:debug": "node --inspect-brk node_modules/.bin/jest --runInBand",
+    "prepare": "npm run build && tsc",
+    "example:simple": "node examples/simple-square.js",
+    "example:double": "node examples/double-buffering.js",
+    "example:buffer": "node examples/buffer-performance.js",
+    "example:runtext": "node examples/runtext.js",
+    "example:image": "node examples/image-viewer.js",
+    "example:pulse": "node examples/pulsing-brightness.js",
+    "example:clock": "node examples/race-clock.js",
+    "example:grayscale": "node examples/grayscale-block.js",
+    "example:rotating": "node examples/rotating-block-generator.js"
+  },
+  "gypfile": true,
+  "binary": {
+    "module_name": "rpi_rgb_led_matrix",
+    "module_path": "./lib/binding/{node_abi}-{platform}-{arch}",
+    "remote_path": "./{module_name}/v{version}",
+    "package_name": "{module_name}-v{version}-{node_abi}-{platform}-{arch}.tar.gz",
+    "host": "https://github.com/hzeller/rpi-rgb-led-matrix/releases/download"
+  }
+}

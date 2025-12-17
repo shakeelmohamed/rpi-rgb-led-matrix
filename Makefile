@@ -8,6 +8,7 @@ RGB_LIBRARY=$(RGB_LIBDIR)/lib$(RGB_LIBRARY_NAME).a
 # Some language bindings.
 PYTHON_LIB_DIR=bindings/python
 CSHARP_LIB_DIR=bindings/c\#
+NODEJS_LIB_DIR=bindings/nodejs
 
 all : $(RGB_LIBRARY)
 
@@ -20,6 +21,7 @@ clean:
 	$(MAKE) -C utils clean
 	$(MAKE) -C examples-api-use clean
 	$(MAKE) -C $(PYTHON_LIB_DIR) clean
+	$(MAKE) -C $(NODEJS_LIB_DIR) clean || true
 
 build-csharp:
 	$(MAKE) -C $(CSHARP_LIB_DIR) nuget
@@ -30,6 +32,12 @@ build-python: $(RGB_LIBRARY)
 
 install-python: build-python
 	$(MAKE) -C $(PYTHON_LIB_DIR) install
+
+build-nodejs: $(RGB_LIBRARY)
+	$(MAKE) -C $(NODEJS_LIB_DIR) build
+
+install-nodejs: build-nodejs
+	cd $(NODEJS_LIB_DIR) && npm install
 
 FORCE:
 .PHONY: FORCE
